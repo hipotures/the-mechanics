@@ -199,3 +199,7 @@ After switching `data-tm-theme`, re-read tokens, register the theme again and re
 ## 9. Versioning
 
 The package is not published. Treat `--tm-*` tokens and `.tm-*` class names as the stable surface from v0.1.0; breaking renames should bump the minor version until 1.0.
+
+### Pin selected brand assets
+
+For consumers embedding assets in a binary or static site, copy `scripts/sync-brand.sh` into the project. Its `brand.lock` starts with the release tag and SHA-256 of `the-mechanics-css-<tag>.zip` from the release's `SHA256SUMS`, followed by one line per asset (application ID, distribution filename, local destination). Run `scripts/sync-brand.sh` after changing the lock; run `scripts/sync-brand.sh --check` in CI before building to verify the committed files against the pinned archive. This keeps local builds independent of GitHub.
