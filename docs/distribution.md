@@ -14,7 +14,7 @@ curl -fsSL https://github.com/hipotures/the-mechanics/releases/latest/download/i
 
 This puts the files below into `--css` (default `vendor/the-mechanics`) and the agent skill into `.claude/skills/the-mechanics` (`--no-skill` to skip). Commit the vendored files in the consuming project so builds do not depend on GitHub. See `scripts/install.sh --help` for all options.
 
-**From source.** Clone, then:
+**From source.** Clone, install `rsvg-convert` and ImageMagick (`librsvg2-bin` and `imagemagick` on Debian/Ubuntu), then:
 
 ```sh
 corepack pnpm install
@@ -27,10 +27,23 @@ corepack pnpm build:css      # → dist/the-mechanics/
 | `fonts.css` + `fonts/*.woff2` | IBM Plex Sans/Mono 400–700, Latin + Latin Extended (Polish), SIL OFL 1.1 license files included |
 | `the-mechanics.daisyui.css` | optional bridge that maps daisyUI 5 variables to `--tm-*` tokens |
 | `the-mechanics.js` | optional behaviors, ES module, starts itself (see *Behaviors* below) |
+| `brand/<app>/` | application logo SVG and favicon SVG, PNG and ICO |
 
 Source files (`src/the-mechanics/*.css`) are also importable directly by any bundler.
 
 `dist/` is git-ignored; consumers should install a pinned release (above), or pin a commit and build.
+
+### Application brand assets
+
+The canonical SVGs are in [`brand/`](../brand/). The five asset IDs are `visualis`, `agent-angel`, `agent-accounts`, `stats` (AI Usage), and `machina-visualis` (Petersen graph). The build generates each app's `logo.svg`, `favicon.svg`, `favicon.ico` (16/32/48 px) and `favicon-{16,32,48,180,192,512}.png`. All use the same geometry. The standalone logo has a transparent background and a green mark; inline SVG can use the current theme's `--tm-success` via CSS `color`. Favicons use a fixed green mark on a graphite tile.
+
+```html
+<link rel="icon" type="image/svg+xml" href="/vendor/the-mechanics/brand/visualis/favicon.svg">
+<link rel="apple-touch-icon" href="/vendor/the-mechanics/brand/visualis/favicon-180.png">
+<img src="/vendor/the-mechanics/brand/visualis/logo.svg" alt="Visualis" width="40" height="40">
+```
+
+Preview the suite in the playground under **System → Brand Icons**. Update the source SVG and rebuild to regenerate every format.
 
 ## 2. Public contract
 

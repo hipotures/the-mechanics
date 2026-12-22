@@ -463,3 +463,11 @@ h1:focus { outline: 0; }
 .pg-toc-wrap > .tm-label { padding-left: calc(var(--tm-bw-control) + var(--tm-select-pad)); }
 /* two-digit counter width, so 9 → 10 selected does not shift the bar */
 .pg-bulk .tm-badge--count { min-width: calc(2ch + 0.6rem); }
+
+/* Brand icon comparison at native browser sizes. */
+.pg-brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: var(--tm-space-4); }
+.pg-brand-preview { display: grid; justify-items: center; align-content: start; gap: var(--tm-space-3); margin: 0; padding: var(--tm-space-4); text-align: center; }
+.pg-brand-sample { display: block; width: var(--pg-mark-size); height: var(--pg-mark-size); }
+.pg-brand-sample svg { display: block; width: 100%; height: 100%; color: var(--tm-success); }
+.pg-brand-sample--tile { background: #25292c; border-radius: 20%; }
+.pg-brand-sample--tile svg { color: #94c78d; }

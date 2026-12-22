@@ -9,6 +9,7 @@ const dataManagement = () => import("./pages/data.js");
 const catalog = () => import("./pages/catalog.js");
 const content = () => import("./pages/content.js");
 const gallery = () => import("./pages/gallery.js");
+const brand = () => import("./pages/brand.js");
 
 const PAGES = [
   { id: "analytics", label: "Analytics", icon: "analytics", page: analytics, group: "apps" },
@@ -17,6 +18,7 @@ const PAGES = [
   { id: "catalog", label: "Catalog", icon: "catalog", page: catalog, group: "apps" },
   { id: "content", label: "Content Site", icon: "content", page: content, group: "apps" },
   { id: "components", label: "Component Gallery", icon: "components", page: gallery, group: "system" },
+  { id: "brand", label: "Brand Icons", icon: "components", page: brand, group: "system" },
 ];
 const THEMES = [
   { id: "light", label: "Light", icon: "sun", desc: "Paper-Stone" },

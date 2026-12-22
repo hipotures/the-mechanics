@@ -5,6 +5,7 @@
 //   the-mechanics.daisyui.css optional bridge for Tailwind 4 + daisyUI 5 apps
 //   fonts.css + fonts/*.woff2 IBM Plex Sans/Mono (latin + latin-ext, OFL-1.1)
 //   the-mechanics.js          optional behaviors (picker, select fallback, popups …), ES module
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -64,4 +65,5 @@ for (const [dir, family] of families) {
   }
 }
 writeFileSync(join(out, "fonts.css"), fontsCss);
+execFileSync(process.execPath, [join(root, "scripts/build-brand.mjs")], { stdio: "inherit" });
 console.log(`Built ${out}`);

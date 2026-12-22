@@ -34,12 +34,12 @@ Manual alternative: download the two zips from the release page and unzip them i
 
 ## Quick start (this repository)
 
-Requires Node.js ≥ 22 with `corepack` (no global npm needed).
+Requires Node.js ≥ 22 with `corepack` (no global npm needed). Building the distribution also requires `rsvg-convert` and ImageMagick (`librsvg2-bin` and `imagemagick` on Debian/Ubuntu).
 
 ```sh
 corepack pnpm install          # pinned dependencies (pnpm 10.34.9 via packageManager)
 corepack pnpm dev              # playground at http://localhost:5173
-corepack pnpm build            # dist/the-mechanics/ (portable CSS) + dist/playground/ (static site)
+corepack pnpm build            # dist/the-mechanics/ (portable CSS + brand icons) + dist/playground/ (static site)
 corepack pnpm preview          # serve the built playground at http://localhost:4173
 corepack pnpm build:css        # only the portable CSS distribution
 ```
@@ -80,6 +80,7 @@ Hash routes, with the theme in the query string (instant switching, persisted in
 | `#/data` | **Data Management** — searchable/sortable/paginated accounts table, selection + bulk actions, filter chips, inline rename, editor form with validation, loading/error/empty states, confirmation dialog |
 | `#/catalog` | **Catalog / Commerce** — image-led product grid, category chips, filters, sort, product drawer (with missing-image view), cart with discount error |
 | `#/content` | **Content Site** — editorial landing/doc page: hero, scroll-spy TOC, long-form prose, quote, figure, callout, table, code, FAQ, CTA |
+| `#/brand` | **Brand Icons** — five application marks at 40, 16 and 48 px in all three themes |
 | `#/components` | **Component Gallery** — every primitive in default/hover/focus/active/disabled/error/loading/empty states, the P1 components (verification code, multi-select, command palette on Ctrl/⌘+K, non-modal sheet), plus a daisyUI bridge section |
 
 Examples: `/?theme=dark#/analytics`, `/?theme=coffee#/workspace`.
