@@ -1,3 +1,4 @@
+import mechanics from "../../../brand/the-mechanics.svg?raw";
 import visualis from "../../../brand/visualis.svg?raw";
 import angel from "../../../brand/agent-angel.svg?raw";
 import accounts from "../../../brand/agent-accounts.svg?raw";
@@ -10,6 +11,7 @@ const marks = [
   ["Agent Accounts", accounts],
   ["Stats", stats],
   ["Machina Visualis", machina],
+  ["The Mechanics", mechanics],
 ];
 
 const preview = (size, tile = false) => `<div class="pg-brand-grid">${marks.map(([name, svg]) => `

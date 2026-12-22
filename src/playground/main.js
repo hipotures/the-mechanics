@@ -1,4 +1,5 @@
 import "./app.css";
+import mechanicsLogo from "../../brand/the-mechanics.svg?raw";
 import data from "../../fixtures/demo-data.json";
 import { icon, esc, enhanceSelects, enhanceDateTime, enhanceClearable, enhanceTips, trackInputModality } from "./lib.js";
 // Pages load on demand: each route is its own chunk, so ECharts is fetched
@@ -64,7 +65,7 @@ app.innerHTML = `
 <div class="tm-shell" data-sidebar="expanded" id="shell">
   <header class="tm-topbar">
     <button class="tm-btn tm-btn--ghost tm-btn--icon pg-collapse" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation">${icon("collapse")}</button>
-    <a class="tm-brand" href="#/analytics"><span class="tm-brand__mark" aria-hidden="true">TM</span><span class="pg-brand-text">The Mechanics</span></a>
+    <a class="tm-brand" href="#/analytics"><span class="pg-brand-logo" aria-hidden="true">${mechanicsLogo}</span><span class="pg-brand-text">The Mechanics</span></a>
     <span class="tm-badge tm-badge--plain pg-hide-md" data-tm-tip="Fixture as-of time">fixture ${esc(data.meta.version)} · ${esc(data.meta.asOf.replace("T", " ").replace(":00Z", " UTC"))}</span>
     <span class="tm-toolbar__spacer"></span>
     <fieldset class="tm-segmented tm-segmented--sm" id="theme-switcher" aria-label="Theme" data-testid="theme-switcher">

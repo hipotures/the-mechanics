@@ -23,6 +23,8 @@
 @import "../the-mechanics/adapters/daisyui.css";
 
 /* ---------- Shell extras --------------------------------------------- */
+.pg-brand-logo { display: block; width: 1.75rem; height: 1.75rem; flex: none; }
+.pg-brand-logo svg { display: block; width: 100%; height: 100%; color: var(--tm-success); }
 .pg-skip {
   position: fixed;
   top: 4px;
@@ -71,7 +73,7 @@ html {
   }
 }
 @media (max-width: 400px) {
-  /* Visually hidden, still the link's accessible name (the TM mark is aria-hidden). */
+  /* Visually hidden, still the link's accessible name (the logo is aria-hidden). */
   .pg-brand-text {
     position: absolute;
     width: 1px;

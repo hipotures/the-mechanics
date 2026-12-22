@@ -35,7 +35,7 @@ Source files (`src/the-mechanics/*.css`) are also importable directly by any bun
 
 ### Application brand assets
 
-The canonical SVGs are in [`brand/`](../brand/). The five asset IDs are `visualis`, `agent-angel`, `agent-accounts`, `stats` (AI Usage), and `machina-visualis` (Petersen graph). The build generates each app's `logo.svg`, `favicon.svg`, `favicon.ico` (16/32/48 px) and `favicon-{16,32,48,180,192,512}.png`. All use the same geometry. The standalone logo has a transparent background and a green mark; inline SVG can use the current theme's `--tm-success` via CSS `color`. Favicons use a fixed green mark on a graphite tile.
+The canonical SVGs are in [`brand/`](../brand/). The six asset IDs are `visualis`, `agent-angel`, `agent-accounts`, `stats` (AI Usage), `machina-visualis` (Petersen graph), and `the-mechanics`. The build generates each app's `logo.svg`, `favicon.svg`, `favicon.ico` (16/32/48 px) and `favicon-{16,32,48,180,192,512}.png`. All use the same geometry. The standalone logo has a transparent background and a green mark; inline SVG can use the current theme's `--tm-success` via CSS `color`. Favicons use a fixed green mark on a graphite tile.
 
 ```html
 <link rel="icon" type="image/svg+xml" href="/vendor/the-mechanics/brand/visualis/favicon.svg">
