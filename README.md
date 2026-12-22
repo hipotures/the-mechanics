@@ -123,6 +123,16 @@ references/               visual concept reference (not production code)
 
 ## Agent skill for other projects
 
+From a repository checkout, install the skill globally for Codex, Claude Code and Gemini CLI:
+
+```sh
+make install        # fast-forward the checkout and install the skill
+make install-local  # install from the current checkout without pulling
+make uninstall      # remove the skill from all three agents
+```
+
+The commands use `~/.agents/skills/the-mechanics`, `~/.claude/skills/the-mechanics` and `~/.gemini/config/skills/the-mechanics`. Installation replaces the skill directories and includes `DESIGN.md` and `docs/distribution.md` in each copy's `references/` directory.
+
 `skills/the-mechanics/` is a Claude Code skill that teaches an agent working in *another* project how to apply this design system: wiring the CSS, the owner-approved rules that are not visible in the CSS (structure rule, item grammar, two “on” signals, focus lift, fixed-label toggles, status plates, clear buttons, layout and chart rules), copy-ready markup (`references/recipes.md`) and a heuristic audit of the app's own source (`node skills/the-mechanics/scripts/audit.mjs <dir>`). In the repository it points to `DESIGN.md` and `docs/distribution.md`; release zips bundle both into the skill's `references/`, so an install without a checkout has the full rules.
 
 Using The Mechanics in another application is an owner decision per project. Install the skill from a release (see [Install in another project](#install-in-another-project-no-clone)), or, while developing the skill itself, link a checkout: `ln -s ~/DEV/the-mechanics/skills/the-mechanics <project>/.claude/skills/the-mechanics`.
